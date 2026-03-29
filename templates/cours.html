@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Cours{% endblock %}
+{% block content %}
+<h2>Liste des cours</h2>
+<form method="POST" class="mb-3">
+  {{ form.hidden_tag() }}
+  <div class="input-group">
+    {{ form.search(class="form-control", placeholder="Recherche par nom") }}
+    <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+    <a href="{{ url_for('ajouter_cours') }}" class="btn btn-primary ms-2">Ajouter</a>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Enseignant</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cours in cours.items %}
+    <tr>
+      <td>{{ cours.nom }}</td>
+      <td>{{ cours.enseignant.nom }}</td>
+      <td>
+        <a href="{{ url_for('modifier_cours', id=cours.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+        <form method="POST" action="{{ url_for('supprimer_cours', id=cours.id) }}" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce cours ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">Aucun cours trouvé.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% if cours.has_prev %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('cours', page=cours.prev_num) }}">Précédent</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Précédent</span></li>
+    {% endif %}
+    {% for page_num in cours.iter_pages() %}
+      {% if page_num %}
+        {% if page_num == cours.page %}
+          <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('cours', page=page_num) }}">{{ page_num }}</a></li>
+        {% endif %}
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    {% if cours.has_next %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('cours', page=cours.next_num) }}">Suivant</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Suivant</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %} 

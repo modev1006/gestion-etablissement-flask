@@ -1,0 +1,9 @@
+flask
+flask_sqlalchemy
+flask_wtf
+psycopg2-binary
+flask-bootstrap
+flask-login
+werkzeug
+flask-migrate
+email_validator 

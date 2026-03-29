@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire Cours{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2>{{ cours and 'Modifier' or 'Ajouter' }} un cours</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.nom.label(class="form-label") }}
+        {{ form.nom(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.enseignant_id.label(class="form-label") }}
+        {{ form.enseignant_id(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.classe_id.label(class="form-label") }}
+        {{ form.classe_id(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-success") }}
+        <a href="{{ url_for('cours') }}" class="btn btn-secondary">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %} 

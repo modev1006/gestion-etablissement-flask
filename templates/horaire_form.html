@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire Horaire{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2>Modifier un horaire</h2>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.cours_id.label(class="form-label") }}
+        {{ form.cours_id(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.jour.label(class="form-label") }}
+        {{ form.jour(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.heure_debut.label(class="form-label") }}
+        {{ form.heure_debut(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.heure_fin.label(class="form-label") }}
+        {{ form.heure_fin(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.salle.label(class="form-label") }}
+        {{ form.salle(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-success") }}
+        <a href="{{ url_for('horaires') }}" class="btn btn-secondary">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %} 

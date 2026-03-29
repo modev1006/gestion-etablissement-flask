@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Paiements{% endblock %}
+{% block content %}
+<h2>Paiements</h2>
+<div class="row mb-4">
+  <div class="col-md-6">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.etudiant_id.label(class="form-label") }}
+        {{ form.etudiant_id(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.montant.label(class="form-label") }}
+        {{ form.montant(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.mois.label(class="form-label") }}
+        {{ form.mois(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-success") }}
+      </div>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <form method="GET" class="mb-3">
+      <div class="input-group">
+        <input type="text" name="mois" class="form-control" placeholder="Filtrer par mois">
+        <button class="btn btn-outline-secondary" type="submit">Filtrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Étudiant</th>
+      <th>Montant</th>
+      <th>Mois</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for paiement in paiements %}
+    <tr>
+      <td>{{ paiement.etudiant.nom }}</td>
+      <td>{{ paiement.montant }}</td>
+      <td>{{ paiement.mois }}</td>
+      <td>{{ paiement.date_paiement.strftime('%d/%m/%Y') }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('supprimer_paiement', id=paiement.id) }}" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce paiement ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">Aucun paiement trouvé.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %} 

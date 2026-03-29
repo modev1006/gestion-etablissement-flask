@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Classes{% endblock %}
+{% block content %}
+<h2>Liste des classes</h2>
+<div class="row mb-4">
+  <div class="col-md-6">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.nom.label(class="form-label") }}
+        {{ form.nom(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-success") }}
+      </div>
+    </form>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for classe in classes %}
+    <tr>
+      <td>{{ classe.nom }}</td>
+      <td>
+        <a href="{{ url_for('modifier_classe', id=classe.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+        <form method="POST" action="{{ url_for('supprimer_classe', id=classe.id) }}" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cette classe ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td>Aucune classe trouvée.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %} 

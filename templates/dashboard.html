@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h1 class="mb-4">Tableau de bord</h1>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Étudiants</h5>
+                <p class="card-text display-4">{{ nb_etudiants }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Enseignants</h5>
+                <p class="card-text display-4">{{ nb_enseignants }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Paiements récents</h5>
+                <ul class="list-group">
+                    {% for paiement in paiements_recents %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ paiement.etudiant.nom }} - {{ paiement.montant }} FCFA
+                        <span class="badge bg-secondary">{{ paiement.mois }}</span>
+                    </li>
+                    {% else %}
+                    <li class="list-group-item">Aucun paiement récent</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

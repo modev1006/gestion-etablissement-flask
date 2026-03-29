@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Enseignants{% endblock %}
+{% block content %}
+<h2>Liste des enseignants</h2>
+<form method="POST" class="mb-3">
+  {{ form.hidden_tag() }}
+  <div class="input-group">
+    {{ form.search(class="form-control", placeholder="Recherche par nom") }}
+    <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+    <a href="{{ url_for('ajouter_enseignant') }}" class="btn btn-primary ms-2">Ajouter</a>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>Email</th>
+      <th>Téléphone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for enseignant in enseignants.items %}
+    <tr>
+      <td>{{ enseignant.nom }}</td>
+      <td>{{ enseignant.prenom }}</td>
+      <td>{{ enseignant.email }}</td>
+      <td>{{ enseignant.telephone }}</td>
+      <td>
+        <a href="{{ url_for('modifier_enseignant', id=enseignant.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+        <form method="POST" action="{{ url_for('supprimer_enseignant', id=enseignant.id) }}" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cet enseignant ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Aucun enseignant trouvé.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    {% if enseignants.has_prev %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('enseignants', page=enseignants.prev_num) }}">Précédent</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Précédent</span></li>
+    {% endif %}
+    {% for page_num in enseignants.iter_pages() %}
+      {% if page_num %}
+        {% if page_num == enseignants.page %}
+          <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+        {% else %}
+          <li class="page-item"><a class="page-link" href="{{ url_for('enseignants', page=page_num) }}">{{ page_num }}</a></li>
+        {% endif %}
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    {% if enseignants.has_next %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('enseignants', page=enseignants.next_num) }}">Suivant</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Suivant</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %} 

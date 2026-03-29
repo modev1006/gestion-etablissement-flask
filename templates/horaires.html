@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Horaires{% endblock %}
+{% block content %}
+<h2>Horaires</h2>
+<div class="row mb-4">
+  <div class="col-md-6">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.cours_id.label(class="form-label") }}
+        {{ form.cours_id(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.jour.label(class="form-label") }}
+        {{ form.jour(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.heure_debut.label(class="form-label") }}
+        {{ form.heure_debut(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.heure_fin.label(class="form-label") }}
+        {{ form.heure_fin(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.salle.label(class="form-label") }}
+        {{ form.salle(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-success") }}
+      </div>
+    </form>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Cours</th>
+      <th>Jour</th>
+      <th>Heure début</th>
+      <th>Heure fin</th>
+      <th>Salle</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for horaire in horaires %}
+    <tr>
+      <td>{{ horaire.cours.nom }}</td>
+      <td>{{ horaire.jour }}</td>
+      <td>{{ horaire.heure_debut.strftime('%H:%M') }}</td>
+      <td>{{ horaire.heure_fin.strftime('%H:%M') }}</td>
+      <td>{{ horaire.salle }}</td>
+      <td>
+        <a href="{{ url_for('modifier_horaire', id=horaire.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+        <form method="POST" action="{{ url_for('supprimer_horaire', id=horaire.id) }}" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cet horaire ?')">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">Aucun horaire trouvé.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %} 
